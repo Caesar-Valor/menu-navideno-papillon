@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- Plantilla de las piezas de Instagram. Se abre con ?pieza=nombre y la exporta exportar-instagram.mjs -->
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<title>Piezas de Instagram · Papillon</title>
+<link rel="stylesheet" href="../css/estilos.css">
+<style>
+body { width: 1080px; font-size: 46px; line-height: 1.32; letter-spacing: -.02em; }
+.lienzo { position: relative; width: 1080px; height: 1350px; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lienzo.historia { height: 1920px; }
+.lienzo > * { position: relative; }
+.lienzo .deco { position: absolute; max-width: none; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: 210px; line-height: .86; }
+h1 span { display: block; font: 400 84px/1 var(--serif); margin-top: 36px; }
+.frase { font-size: 52px; max-width: none; width: 800px; margin: 48px 0 0; }
+.verde { margin: 0; }
+
+.p-titulo { margin-top: 158px; font-size: 132px; white-space: nowrap; }
+.p-titulo small { font-size: .62em; color: var(--pino-texto); }
+.p-foto { position: relative; margin-top: 30px; }
+.p-foto img { width: 780px; height: 540px; object-fit: cover; border: 10px solid var(--pino); }
+.p-foto .etiqueta { top: -34px; right: 34px; padding: 10px 40px 14px; font-size: 52px; }
+.p-desc { width: 900px; margin-top: 28px; text-wrap: balance; line-height: 1.25; }
+.p-desc span { display: block; }
+.p-precio { display: flex; align-items: baseline; gap: 34px; margin-top: 20px; }
+.p-precio strong { font-weight: 400; font-size: 92px; line-height: 1; }
+
+.lista { width: 880px; list-style: none; text-align: left; }
+.lista li { padding: 22px 0 24px; border-bottom: 2px solid var(--pino); font-size: 40px; line-height: 1.25; }
+.lista div { display: flex; align-items: baseline; gap: 22px; }
+.lista h2 { font-size: 80px; white-space: nowrap; }
+.lista h2 small { font-size: .66em; color: var(--pino-texto); }
+.lista strong { margin-left: auto; font-weight: 400; font-size: 72px; line-height: 1; }
+.lista .etiqueta { position: static; align-self: center; padding: 3px 18px 6px; font-size: 30px; }
+
+.fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 800px; }
+.fotos img { width: 100%; height: 292px; object-fit: cover; border: 8px solid var(--pino); }
+</style>
+</head>
+<body>
+<script src="../config.js"></script>
+<script src="../productos.js"></script>
+<script src="../js/comun.js"></script>
+<script>
+const img = (archivo, estilo, clase = "deco") => el("img", { src: `../img/${archivo}`, alt: "", style: estilo, class: clase });
+const producto = (id) => PRODUCTOS.find((p) => p.id === id);
+const etiqueta = (p) => (p.etiqueta ? el("span", { class: "etiqueta" }, p.etiqueta) : null);
+const ENTREGA = "24 y 31 se estarán entregando a partir de las 10 A.M. hasta las 3 P.M.";
+const titulo = () => el("h1", {}, "Menú Navideño ", el("span", {}, "2026"));
+
+const arriba = (a = 230, b = 330) => [img("colgantes.svg", `left:-8px;top:0;width:${a}px`), img("botas.svg", `right:0;top:0;width:${b}px`)];
+const abajo = (a = 400, b = 290) => [img("panes.svg", `left:0;bottom:34px;width:${a}px`), img("arbolito.svg", `right:0;bottom:26px;width:${b}px`)];
+
+/* Vuelo punteado: entra y sale siempre a la misma altura, para continuar en la imagen siguiente */
+function vuelo(x) {
+  const d = `M0 70C${x * .25} 10 ${x * .45} 20 ${x * .5} 56C${x * .53} 92 ${x * .43} 98 ${x * .43} 70C${x * .43} 34 ${x * .7} 40 ${x - 62} 62`
+    + `M${x + 62} 56C${x + (1080 - x) * .45} 14 ${x + (1080 - x) * .6} 30 ${x + (1080 - x) * .62} 60C${x + (1080 - x) * .63} 94 ${x + (1080 - x) * .5} 92 ${x + (1080 - x) * .52} 64C${x + (1080 - x) * .56} 24 ${x + (1080 - x) * .8} 108 1080 70`;
+  const caja = el("div", { class: "deco", style: "left:0;bottom:22px;width:1080px;height:120px" });
+  caja.innerHTML = `<svg width="1080" height="120" viewBox="0 0 1080 120" fill="none" stroke="#5E7A62" stroke-width="3.5" stroke-dasharray="11 13" stroke-linecap="round"><path d="${d}"/></svg>`;
+  caja.append(img("mariposa.svg", `left:${x - 54}px;top:8px;width:108px;transform:rotate(10deg)`));
+  return caja;
+}
+
+const slideProducto = (id, x) => {
+  const p = producto(id);
+  const h = tituloProducto(p); h.className = "p-titulo";
+  return [...arriba(), h,
+    el("div", { class: "p-foto" }, el("img", { src: "../" + p.foto, alt: "" }), etiqueta(p)),
+    el("p", { class: "p-desc" }, p.descripcion, ...(p.opciones || []).map((o, i) => el("span", {}, `${i + 1}. ${o}.`))),
+    el("p", { class: "p-precio" }, el("strong", {}, dinero(p.precio)), el("span", {}, p.rendimiento)),
+    vuelo(x)];
+};
+
+const lista = () => el("ul", { class: "lista" }, ...PRODUCTOS.map((p) =>
+  el("li", {}, el("div", {}, tituloProducto(p), etiqueta(p), el("strong", {}, dinero(p.precio))), p.rendimiento)));
+
+const limites = () => [["24", dato("fechaLimite24")], ["31", dato("fechaLimite31")]].filter(([, f]) => f)
+  .map(([dia, f]) => el("p", { style: "font-size:60px;line-height:1.3" }, `Para el ${dia}: hasta el ${f.replace(/^(hasta )?el /i, "")}`));
+
+const PIEZAS = {
+  "carrusel-1-portada": () => [...arriba(330, 460),
+    img("logo-papillon.svg", "width:470px;margin-top:215px", ""), el("div", { style: "margin-top:40px;width:900px" }, titulo()),
+    el("p", { class: "frase" }, "Que no falte en tu mesa el ", el("b", {}, "PAN"), " de vida, el ", el("b", {}, "PAN"), " de fe..."), ...abajo(350, 240)],
+  "carrusel-2-pan-de-jamon": () => slideProducto("pan-de-jamon", 250),
+  "carrusel-3-chocopan": () => slideProducto("chocopan", 440),
+  "carrusel-4-tarta": () => slideProducto("tarta", 640),
+  "carrusel-5-lasana": () => slideProducto("lasana", 830),
+  "carrusel-6-precios": () => [...arriba(),
+    el("h1", { style: "font-size:128px;margin-top:196px;white-space:nowrap" }, "Menú Navideño ", el("span", { style: "font-size:58px;margin-top:20px" }, "2026")),
+    el("div", { style: "margin-top:22px" }, lista()), vuelo(540)],
+  "carrusel-7-como-pedir": () => [...arriba(),
+    el("h2", { style: "font-size:150px;margin-top:226px" }, "Cómo pedir"),
+    el("p", { style: "font-size:62px;margin-top:34px" }, "Las órdenes se toman vía WhatsApp."),
+    el("img", { src: "../qr-menu.svg", alt: "", style: "width:430px;margin-top:34px;border:10px solid var(--pino)" }),
+    el("p", { class: "verde", style: "font-size:56px;width:860px;margin-top:38px;line-height:1.25;text-wrap:balance" }, ENTREGA),
+    ...abajo(300, 205)],
+  // Historias: lo importante queda fuera de los 250 px de arriba y 340 px de abajo que tapa Instagram
+  "historia-1-encarga-aqui": () => [...arriba(330, 470),
+    img("logo-papillon.svg", "width:340px;margin-top:262px", ""), el("div", { style: "margin-top:34px;width:1000px" },
+      el("h1", { style: "font-size:150px" }, "Menú Navideño ", el("span", { style: "font-size:70px;margin-top:26px" }, "2026"))),
+    el("div", { class: "fotos", style: "margin-top:40px;width:700px" }, ...PRODUCTOS.map((p) => el("img", { src: "../" + p.foto, alt: "", style: "height:200px" }))),
+    el("h2", { style: "font-size:140px;margin-top:50px" }, "Encarga aquí"), ...abajo(430, 300)],
+  "historia-2-ultimos-dias": () => [...arriba(330, 470),
+    img("logo-papillon.svg", "width:340px;margin-top:262px", ""),
+    el("h1", { style: "font-size:150px;margin-top:40px;width:900px" }, "Últimos días para encargar"),
+    el("div", { style: "margin-top:34px" }, ...limites()),
+    el("div", { class: "fotos", style: "margin-top:26px;width:700px" }, ...PRODUCTOS.map((p) => el("img", { src: "../" + p.foto, alt: "", style: "height:200px" }))),
+    el("p", { class: "verde", style: "font-size:50px;width:800px;margin-top:34px;line-height:1.25;text-wrap:balance" }, ENTREGA), ...abajo(430, 300)],
+};
+
+const pieza = new URLSearchParams(location.search).get("pieza");
+window.NOMBRES = Object.keys(PIEZAS);
+for (const n of pieza ? [pieza] : NOMBRES)
+  document.body.append(el("div", { class: "lienzo" + (n.startsWith("historia") ? " historia" : "") }, ...PIEZAS[n]()));
+</script>
+</body>
+</html>

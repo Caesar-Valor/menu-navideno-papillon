@@ -69,7 +69,7 @@ def espiga():
     return p(s + "M0 12C-5 6-4-2 1-8C6-2 6 6 0 12")
 svg("espigas", (0, 0, 110, 150), g(34, 18, espiga(), TINTA, .95, -14) + g(84, 24, espiga(), TINTA, .88, 18), 1.6)
 
-# --- Mariposa: una línea continua (icono de la pestaña y separadores)
+# --- Mariposa: una línea continua (separadores, Instagram y reel)
 MARIPOSA = ("M100 134C97 112 97 84 100 60C92 36 62 10 36 16C14 22 18 56 38 72C54 84 84 82 99 80C78 84 50 90 48 112"
             "C47 134 72 140 84 124C92 112 97 96 100 82C103 96 108 112 116 124C128 140 153 134 152 112C150 90 122 84 101 80"
             "C116 82 146 84 162 72C182 56 186 22 164 16C138 10 108 36 100 60C99 42 95 22 84 9C95 22 99 42 100 60C101 42 105 22 116 9")
