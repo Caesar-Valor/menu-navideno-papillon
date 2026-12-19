@@ -1,0 +1,39 @@
+@page { size: A5 portrait; margin: 0; }
+/* La hoja usa mm para que en pantalla y en papel sea la misma */
+.hoja { width: 148mm; max-width: 100%; min-height: 209mm; margin: 0 auto; padding: 0 11mm 9mm; display: flex; flex-direction: column; position: relative; font-size: 12.5pt; line-height: 1.3; }
+.hoja header { display: flex; justify-content: center; text-align: center; padding-top: 8mm; }
+.r-colgantes { position: absolute; top: 0; left: 3mm; width: 31mm; }
+.r-espigas { position: absolute; top: 9mm; right: 9mm; width: 22mm; }
+.r-logo { width: 42mm; margin: 0 auto 4mm; }
+.hoja h1 { font-size: 35pt; line-height: .9; max-width: 72mm; margin: 0 auto; }
+.hoja h1 span { display: block; font: 400 18pt/1 var(--serif); margin-top: 3mm; }
+.precios { list-style: none; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; margin: 4mm 0; }
+.precios li { padding: 2.6mm 0; border-bottom: 1px solid var(--pino); }
+.r-linea { display: flex; align-items: baseline; gap: 3mm; }
+.r-linea h2 { font-size: 25pt; }
+.r-linea h2 small { font-size: .68em; color: var(--pino-texto); white-space: nowrap; }
+.r-linea strong { margin-left: auto; font-weight: 400; font-size: 21pt; line-height: 1; white-space: nowrap; }
+.r-etiqueta { align-self: center; padding: .4mm 2.6mm .7mm; border-radius: 99px; background: var(--rojo); color: #fff; font-weight: 600; font-size: 11pt; }
+.hoja footer { display: flex; align-items: center; justify-content: space-between; gap: 6mm; }
+.r-texto { font-size: 14pt; line-height: 1.25; }
+.r-instagram { margin-top: 2mm; color: var(--gris); font-size: 12pt; }
+#qr { margin: 0; flex: none; width: 36mm; text-align: center; font-size: 9pt; line-height: 1.2; }
+#qr img { width: 100%; }
+.r-acciones { display: flex; justify-content: center; align-items: center; gap: 1.5rem; padding: 1rem 1rem 2.5rem; }
+.r-acciones a { padding: .6rem; }
+.r-acciones button { min-height: 2.9rem; padding: 0 1.5rem; border: 0; border-radius: 99px; background: var(--marron); color: #fff; }
+
+@media screen and (max-width: 35rem) {
+  .hoja { min-height: 0; padding-inline: 1.25rem; }
+  .r-colgantes { left: 0; width: 5rem; }
+  .r-espigas { right: .75rem; width: 3.4rem; }
+  .hoja h1 { font-size: 2.6rem; max-width: 13rem; }
+  .r-linea { gap: .5rem; }
+  .r-linea h2 { font-size: 1.85rem; }
+  .r-linea strong { font-size: 1.6rem; }
+  #qr { width: 7.5rem; }
+}
+@media print {
+  html, body { background: var(--crema); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .r-acciones, .no-imprimir { display: none !important; }
+}

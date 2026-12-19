@@ -1,0 +1,12 @@
+{
+  "name": "papillon-menu-navideno-2026",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ver": "python -m http.server 8080",
+    "qr": "node herramientas/generar-qr.mjs"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

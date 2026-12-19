@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios · Menú Navideño 2026 · Papillon</title>
+<meta name="theme-color" content="#F5F1EA">
+<link rel="icon" href="img/mariposa.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/resumen.css">
+</head>
+<body>
+<main class="hoja">
+  <header>
+    <img class="r-colgantes" src="img/colgantes.svg" alt="" width="230" height="250">
+    <div>
+      <img class="r-logo" src="img/logo-papillon.svg" alt="Papillon, pan artesanal" width="582" height="282">
+      <h1>Menú Navideño <span>2026</span></h1>
+    </div>
+    <img class="r-espigas" src="img/espigas.svg" alt="" width="110" height="150">
+  </header>
+  <ul id="precios" class="precios"></ul>
+  <footer>
+    <div class="r-texto">
+      <p>Las órdenes se toman vía WhatsApp.</p>
+      <p class="verde">24 y 31 se estarán entregando a partir de las 10 A.M. hasta las 3 P.M.</p>
+      <p class="r-instagram">@papillon_pan</p>
+    </div>
+    <figure id="qr" hidden>
+      <img src="qr-menu.svg" alt="Código QR para abrir el menú" width="200" height="200">
+      <figcaption id="qr-aviso" hidden>QR de ejemplo, solo visible en desarrollo</figcaption>
+    </figure>
+  </footer>
+</main>
+<nav class="r-acciones">
+  <a href="index.html">Ver el menú</a>
+  <button id="imprimir" type="button">Imprimir en A5</button>
+</nav>
+<script src="config.js"></script>
+<script src="productos.js"></script>
+<script src="js/comun.js"></script>
+<script>
+  PRODUCTOS.forEach((p) => document.getElementById("precios").append(
+    el("li", {},
+      el("div", { class: "r-linea" }, tituloProducto(p), p.etiqueta ? el("span", { class: "r-etiqueta", lang: "en" }, p.etiqueta) : null, el("strong", {}, dinero(p.precio))),
+      p.opciones ? el("p", {}, p.opciones.map((o, i) => `${i + 1}. ${o}.`).join(" ")) : null,
+      el("p", {}, p.rendimiento))));
+  // Sin enlace definitivo, el QR solo se ve en desarrollo y nunca se imprime
+  const listo = !!dato("urlMenu");
+  document.getElementById("qr").hidden = !listo && !enDesarrollo;
+  document.getElementById("qr").classList.toggle("no-imprimir", !listo);
+  document.getElementById("qr-aviso").hidden = listo;
+  document.getElementById("imprimir").onclick = () => print();
+</script>
+</body>
+</html>
